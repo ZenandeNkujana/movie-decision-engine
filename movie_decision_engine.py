@@ -17,22 +17,45 @@ movies = [{"Title": "The Notebook", "Genre": "Romance/ Drama", "Mood": "Emotiona
 genre = input("What genre are you looking for? (Drama, Romance, Science fiction, Adventure, Crime, Thriller): ").strip().title()
 mood = input("What mood are you in? (Emotional, Tragic, Intense, Adventurous, Thought-provoking): ").strip().title()
 rating = input("What is the minimum rating you're comfortable with?(1-10): ").strip()
-duration = input("How much time do you have? (Under 2 Hours, 2-2.5 Hours, More than 2.5 Hours): ").strip().title()
+available_time = input("How much time do you have? (Under 2 Hours, 2-2.5 Hours, More than 2.5 Hours): ").strip().title()
 
 # ======================================
 # PREPARE USER PREFERENCES
 # ======================================
 #duration conversions into minutes
 
-def duration_conversion(duration):
-    if duration == "Under 2 Hours":
+def duration_conversion(available_time):
+    if available_time == "Under 2 Hours":
         return 120
-    elif duration == "2-2.5 Hours":
+    elif available_time== "2-2.5 Hours":
         return 150
-    elif duration == "More Than 2.5 Hours":
+    elif available_time == "More Than 2.5 Hours":
         return 151
 print(duration_conversion("Under 2 Hours"))
 
 
+# ======================================
+# COMPARE MOVIES WITH USER PREFERENCES
+# ======================================
+# Decision making
+# Duration
 
+# Compare each movie's duration with the user's available time.
+def movie_duration(available_time):
+    matching_movies = []
+
+    for movie in movies:
+        if movie["Duration"] <= available_time:
+            matching_movies.append(movie)
+
+    return matching_movies
+
+# Convert the user's duration choice into minutes.
+available_time = duration_conversion(available_time)
+
+# Find the movies that match the user's available time.
+matching_movies = movie_duration(available_time)
+
+# Display the matching movies.
+print(matching_movies)
 
