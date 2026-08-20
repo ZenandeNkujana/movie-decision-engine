@@ -14,3 +14,9 @@ movies = [{"Title": "The Notebook", "Genre": "Romance/ Drama", "Mood": "Emotiona
 # COLLECT USER PREFERENCES
 # ======================================
 
+genre = input("What genre are you looking for? (Drama, Romance, Science fiction, Adventure, Crime, Thriller): ").strip().title()
+mood = input("What mood are you in? (Emotional, Tragic, Intense, Adventurous, Thought-provoking): ").strip().title()
+rating = input("What is the minimum rating you're comfortable with?(1-10): ").strip()
+duration = input("How much time do you have? (Under 2 Hours, 2-2.5 Hours, More than 2.5 Hours): ").strip().title()
+
+
