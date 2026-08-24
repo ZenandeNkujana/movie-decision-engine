@@ -59,3 +59,15 @@ matching_movies = movie_duration(available_time)
 # Display the matching movies.
 print(matching_movies)
 
+
+# Mood
+def movie_mood(mood):
+    matching_movies = []
+    for movie in movies:
+        if movie["Mood"] == mood:
+            matching_movies.append(movie)
+    return matching_movies
+
+returned_movies = movie_mood(mood)
+
+#Genre
