@@ -3,11 +3,11 @@
 # ======================================
 
 # A list to store the movie dictionaries.
-movies = [{"Title": "The Notebook", "Genre": "Romance/ Drama", "Mood": "Emotional", "Ratings": 7.8, "Duration": 123},#duration is in minutes
-          {"Title": "Titanic", "Genre": "Romance/Drama", "Mood": "Emotional/ Tragic", "Ratings": 8.0, "Duration": 194},
-          {"Title": "Avatar", "Genre": "Science Fiction/ Action/ Adventure", "Mood":"Adventurous", "Ratings":7.9, "Duration": 162 },
-          {"Title": "John Wick", "Genre":"Action/ Crime/ Thriller", "Mood": "Intense", "Ratings":7.5, "Duration": 101},
-          {"Title":"Interstellar", "Genre": "Science Fiction / Adventure / Drama", "Mood": "Thought-provoking", "Ratings":8.7, "Duration": 169 }
+movies = [{"title": "The Notebook", "genre": "Romance/ Drama", "mood": "Emotional", "rating": 7.8, "duration": 123},#duration is in minutes
+          {"title": "Titanic", "genre": "Romance/Drama", "mood": "Emotional/ Tragic", "rating": 8.0, "duration": 194},
+          {"title": "Avatar", "genre": "Science Fiction/ Action/ Adventure", "mood":"Adventurous", "rating":7.9, "duration": 162 },
+          {"title": "John Wick", "genre":"Action/ Crime/ Thriller", "mood": "Intense", "rating":7.5, "duration": 101},
+          {"title":"Interstellar", "genre": "Science Fiction / Adventure / Drama", "mood": "Thought-provoking", "rating":8.7, "duration": 169 }
           ]
 
 # ======================================
@@ -45,7 +45,7 @@ def movie_duration(available_time):
     matching_movies = []
 
     for movie in movies:
-        if movie["Duration"] <= available_time:
+        if movie["duration"] <= available_time:
             matching_movies.append(movie)
 
     return matching_movies
@@ -64,7 +64,7 @@ print(returned_movies)
 def movie_mood(mood, movies_to_check):
     matching_movies = []
     for movie in movies_to_check:
-        if movie["Mood"] == mood:
+        if movie["mood"] == mood:
             matching_movies.append(movie)
     return matching_movies
 
@@ -76,12 +76,25 @@ def movie_genre(genre, movies_to_check):
     matching_movies = []
 
     for movie in movies_to_check:
-        if genre in movie["Genre"]:
+        if genre in movie["genre"]:
             matching_movies.append(movie)
 
     return matching_movies
 
 returned_movies = movie_genre(genre, returned_movies)
 
-
+#Rating threshold 
+def rating_threshold(rating):
+    rating = float(rating)
+    
 #Rating
+def rating_movies(rating, movies_to_check):
+    matching_movies = []
+    for movie in movies_to_check:
+        if movie["rating"] >= rating:
+            matching_movies.append(movie)
+    return matching_movies
+returned_movies = rating_movies(rating, returned_movies)
+print(returned_movies)
+            
+        
