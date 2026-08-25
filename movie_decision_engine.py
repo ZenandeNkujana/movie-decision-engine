@@ -54,20 +54,34 @@ def movie_duration(available_time):
 available_time = duration_conversion(available_time)
 
 # Find the movies that match the user's available time.
-matching_movies = movie_duration(available_time)
+returned_movies = movie_duration(available_time)
 
 # Display the matching movies.
-print(matching_movies)
+print(returned_movies)
 
 
 # Mood
-def movie_mood(mood):
+def movie_mood(mood, movies_to_check):
     matching_movies = []
-    for movie in movies:
+    for movie in movies_to_check:
         if movie["Mood"] == mood:
             matching_movies.append(movie)
     return matching_movies
 
-returned_movies = movie_mood(mood)
+returned_movies = movie_mood(mood, returned_movies)
 
-#Genre
+
+# Genre
+def movie_genre(genre, movies_to_check):
+    matching_movies = []
+
+    for movie in movies_to_check:
+        if genre in movie["Genre"]:
+            matching_movies.append(movie)
+
+    return matching_movies
+
+returned_movies = movie_genre(genre, returned_movies)
+
+
+#Rating
