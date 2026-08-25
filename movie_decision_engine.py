@@ -97,4 +97,13 @@ def rating_movies(rating, movies_to_check):
 returned_movies = rating_movies(rating, returned_movies)
 print(returned_movies)
             
-        
+# ======================================
+# HANDLE FINAL RECOMMENDATION
+# ====================================== 
+
+if returned_movies:
+    print("Here are your matching movies:")
+    print(returned_movies)
+    print("I hope you find something you enjoy!")
+else:
+    print("Unfortunately, we could not find a movie that matches your preferences.")
