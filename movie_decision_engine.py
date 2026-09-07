@@ -16,22 +16,8 @@ movies = [{"title": "The Notebook", "genre": "Romance/ Drama", "mood": "Emotiona
 
 genre = input("What genre are you looking for? (Drama, Romance, Science fiction, Adventure, Crime, Thriller): ").strip().title()
 mood = input("What mood are you in? (Emotional, Tragic, Intense, Adventurous, Thought-provoking): ").strip().title()
-rating = input("What is the minimum rating you're comfortable with?(1-10): ").strip()
+rating = float(input("What is the minimum rating you're comfortable with? (1-10): ").strip())
 available_time = input("How much time do you have? (Under 2 Hours, 2-2.5 Hours, More than 2.5 Hours): ").strip().title()
-
-# ======================================
-# PREPARE USER PREFERENCES
-# ======================================
-#duration conversions into minutes
-
-def duration_conversion(available_time):
-    if available_time == "Under 2 Hours":
-        return 120
-    elif available_time== "2-2.5 Hours":
-        return 150
-    elif available_time == "More Than 2.5 Hours":
-        return 151
-print(duration_conversion("Under 2 Hours"))
 
 
 # ======================================
@@ -45,13 +31,19 @@ def movie_duration(available_time):
     matching_movies = []
 
     for movie in movies:
-        if movie["duration"] <= available_time:
-            matching_movies.append(movie)
+        if available_time == "Under 2 Hours":
+            if movie["duration"] < 120:
+                matching_movies.append(movie)
+
+        elif available_time == "2-2.5 Hours":
+            if 120 <= movie["duration"] <= 150:
+                matching_movies.append(movie)
+
+        elif available_time == "More Than 2.5 Hours":
+            if movie["duration"] > 150:
+                matching_movies.append(movie)
 
     return matching_movies
-
-# Convert the user's duration choice into minutes.
-available_time = duration_conversion(available_time)
 
 # Find the movies that match the user's available time.
 returned_movies = movie_duration(available_time)
@@ -64,7 +56,7 @@ print(returned_movies)
 def movie_mood(mood, movies_to_check):
     matching_movies = []
     for movie in movies_to_check:
-        if movie["mood"] == mood:
+        if mood in movie["mood"]:
             matching_movies.append(movie)
     return matching_movies
 
@@ -83,9 +75,6 @@ def movie_genre(genre, movies_to_check):
 
 returned_movies = movie_genre(genre, returned_movies)
 
-#Rating threshold 
-def rating_threshold(rating):
-    rating = float(rating)
     
 #Rating
 def rating_movies(rating, movies_to_check):
@@ -96,6 +85,8 @@ def rating_movies(rating, movies_to_check):
     return matching_movies
 returned_movies = rating_movies(rating, returned_movies)
 print(returned_movies)
+
+
             
 # ======================================
 # HANDLE FINAL RECOMMENDATION
